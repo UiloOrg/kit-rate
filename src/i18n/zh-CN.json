@@ -1,0 +1,5 @@
+{
+  "meta.title": "评分",
+  "meta.description": "在固定分值范围内打分，支持半星、只读、禁用、键盘调整与当前分值展示。",
+  "examples.FeaturesDemo": "只读、禁用与自定义上限"
+}

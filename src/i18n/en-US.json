@@ -1,0 +1,17 @@
+{
+  "meta.title": "Rate",
+  "meta.description": "Rate within a fixed scale with half values, read-only and disabled states, keyboard adjustment, and optional value display.",
+  "props.modelValue": "Current rating; controlled when provided.",
+  "props.defaultValue": "Initial rating when uncontrolled.",
+  "props.max": "Maximum rating.",
+  "props.allowHalf": "Whether half values are allowed.",
+  "props.disabled": "Whether the rating is disabled.",
+  "props.readOnly": "Whether the rating is read-only.",
+  "props.size": "Size.",
+  "props.label": "Accessible name for the rating.",
+  "props.showValue": "Whether to show the current value after the stars.",
+  "events.update:modelValue": "Emitted when the rating changes.",
+  "events.change": "Emitted with the rating after user interaction.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Read-only, disabled, and custom maximum"
+}
