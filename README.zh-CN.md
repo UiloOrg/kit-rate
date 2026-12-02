@@ -29,8 +29,9 @@ import { URate } from '@uilo/kit-rate';
 
 ```vue
 <script setup lang="ts">
-import { URate } from '@uilo/kit-rate';
 import { ref } from 'vue';
+
+import { URate } from '@uilo/kit-rate';
 
 const score = ref(3.5);
 </script>
@@ -88,8 +89,9 @@ const score = ref(3.5);
 
 ```vue
 <script setup lang="ts">
-import { URate } from '@uilo/kit-rate';
 import { ref } from 'vue';
+
+import { URate } from '@uilo/kit-rate';
 
 const lastChange = ref('');
 
@@ -157,7 +159,7 @@ const onChange = (value: number): void => {
 | `disabled?`     | `boolean`  | `false` | 是否禁用。                 |
 | `readOnly?`     | `boolean`  | `false` | 是否只读。                 |
 | `size?`         | `RateSize` | `'md'`  | 尺寸。                     |
-| `label?`        | `string`   | `—`     | 评分的无障碍名称。         |
+| `label?`        | `string`   | `''`    | 评分的无障碍名称。         |
 | `showValue?`    | `boolean`  | `false` | 是否在星星后显示当前分值。 |
 
 ### 事件

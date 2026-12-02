@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { URate } from '@uilo/kit-rate';
 import { ref } from 'vue';
+
+import { URate } from '@uilo/kit-rate';
 
 const lastChange = ref('');
 

@@ -69,10 +69,10 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useComponentProps } from '@uilo/kit-config';
 import { computed, ref } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: undefined,
   defaultValue: 0,
   max: 5,
@@ -83,7 +83,8 @@ const props = withDefaults(defineProps<Props>(), {
   showValue: false,
 });
 const emit = defineEmits<Emits>();
-const size = useComponentSize(props, ['sm', 'md', 'lg'] as const);
+const props = useComponentProps('URate', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'] as const, 'URate');
 
 const inner = ref(props.defaultValue);
 const controlled = computed(() => props.modelValue !== undefined);
@@ -151,7 +152,7 @@ const onKeydown = (event: KeyboardEvent): void => {
 <template>
   <div
     class="u-rate"
-    :class="[`u-rate--${size}`, { 'is-disabled': disabled, 'is-readonly': readOnly }]"
+    :class="[`u-rate--${resolvedSize}`, { 'is-disabled': disabled, 'is-readonly': readOnly }]"
     role="slider"
     :aria-label="label || undefined"
     :aria-valuemin="0"

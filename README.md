@@ -29,8 +29,9 @@ import { URate } from '@uilo/kit-rate';
 
 ```vue
 <script setup lang="ts">
-import { URate } from '@uilo/kit-rate';
 import { ref } from 'vue';
+
+import { URate } from '@uilo/kit-rate';
 
 const score = ref(3.5);
 </script>
@@ -88,8 +89,9 @@ const score = ref(3.5);
 
 ```vue
 <script setup lang="ts">
-import { URate } from '@uilo/kit-rate';
 import { ref } from 'vue';
+
+import { URate } from '@uilo/kit-rate';
 
 const lastChange = ref('');
 
@@ -157,7 +159,7 @@ const onChange = (value: number): void => {
 | `disabled?`     | `boolean`  | `false` | Whether the rating is disabled.                    |
 | `readOnly?`     | `boolean`  | `false` | Whether the rating is read-only.                   |
 | `size?`         | `RateSize` | `'md'`  | Size.                                              |
-| `label?`        | `string`   | `—`     | Accessible name for the rating.                    |
+| `label?`        | `string`   | `''`    | Accessible name for the rating.                    |
 | `showValue?`    | `boolean`  | `false` | Whether to show the current value after the stars. |
 
 ### Events
