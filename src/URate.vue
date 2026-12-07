@@ -224,18 +224,18 @@ const onKeydown = (event: KeyboardEvent): void => {
 .u-rate__star {
   position: relative;
   display: inline-flex;
-  width: 20px;
-  height: 20px;
+  width: var(--uilo-size-20);
+  height: var(--uilo-size-20);
 }
 
 .u-rate--sm .u-rate__star {
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
 }
 
 .u-rate--lg .u-rate__star {
-  width: 24px;
-  height: 24px;
+  width: var(--uilo-size-24);
+  height: var(--uilo-size-24);
 }
 
 .u-rate__icon {
@@ -253,18 +253,18 @@ const onKeydown = (event: KeyboardEvent): void => {
 }
 
 .u-rate__fill .u-rate__icon {
-  width: 20px;
-  height: 20px;
+  width: var(--uilo-size-20);
+  height: var(--uilo-size-20);
 }
 
 .u-rate--sm .u-rate__fill .u-rate__icon {
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
 }
 
 .u-rate--lg .u-rate__fill .u-rate__icon {
-  width: 24px;
-  height: 24px;
+  width: var(--uilo-size-24);
+  height: var(--uilo-size-24);
 }
 
 .u-rate__value {

@@ -36,7 +36,7 @@ const onChange = (value: number): void => {
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 240px;
+  flex: 1 1 var(--uilo-size-240);
   gap: var(--uilo-space-2);
   min-width: 0;
 }

@@ -35,7 +35,7 @@ const score = ref(3.5);
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 200px;
+  flex: 1 1 calc(200 * var(--uilo-unit));
   gap: var(--uilo-space-2);
   min-width: 0;
 }
