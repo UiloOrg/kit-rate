@@ -24,10 +24,7 @@ test('移动端 · 布局：无横向溢出', async ({ page }, testInfo) => {
 });
 
 test('移动端 · 触控与输入字号：≥44px / ≥16px', async ({ page }, testInfo) => {
-  test.skip(
-    !hasTouchAudit('rate') && !hasFontAudit('rate'),
-    '该组件不包含可交互控件或输入',
-  );
+  test.skip(!hasTouchAudit('rate') && !hasFontAudit('rate'), '该组件不包含可交互控件或输入');
   await openMobilePage(expect, page);
   await checkTouchAndFont(expect, page, 'rate');
   await captureFor(page, testInfo, '.u-rate', '02-touch');

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # URate Rate
 
 English | [简体中文](https://github.com/UiloOrg/kit-rate/blob/main/README.zh-CN.md)
@@ -65,7 +72,7 @@ const score = ref(3.5);
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 200px;
+  flex: 1 1 calc(200 * var(--uilo-unit));
   gap: var(--uilo-space-2);
   min-width: 0;
 }
@@ -126,7 +133,7 @@ const onChange = (value: number): void => {
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 240px;
+  flex: 1 1 var(--uilo-size-240);
   gap: var(--uilo-space-2);
   min-width: 0;
 }

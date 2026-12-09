@@ -69,11 +69,12 @@ export interface Emits {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useComponentProps } from '@uilo/kit-config';
+import { useComponentProps, useComponentSize, useInputMode } from '@uilo/kit-config';
 import { computed, ref } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: undefined,
+  size: 'md',
   defaultValue: 0,
   max: 5,
   allowHalf: false,
@@ -85,6 +86,8 @@ const rawProps = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 const props = useComponentProps('URate', rawProps);
 const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'] as const, 'URate');
+const inputMode = useInputMode();
+const halfAllowed = computed(() => props.allowHalf && !inputMode.value.coarsePointer);
 
 const inner = ref(props.defaultValue);
 const controlled = computed(() => props.modelValue !== undefined);
@@ -95,7 +98,11 @@ const displayValue = computed(() => hoverValue.value ?? current.value);
 const stars = computed(() => Array.from({ length: Math.max(1, props.max) }, (_, i) => i + 1));
 
 const percent = (index: number): number =>
-  Math.min(1, Math.max(0, displayValue.value - index)) * 100;
+  halfAllowed.value
+    ? Math.min(1, Math.max(0, displayValue.value - index)) * 100
+    : displayValue.value > index
+      ? 100
+      : 0;
 
 const setValue = (value: number): void => {
   if (props.disabled || props.readOnly) return;
@@ -108,7 +115,7 @@ const setValue = (value: number): void => {
 const onClick = (event: MouseEvent, value: number): void => {
   if (props.disabled || props.readOnly) return;
   let next = value;
-  if (props.allowHalf) {
+  if (halfAllowed.value) {
     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
     if (event.clientX - rect.left < rect.width / 2) next = value - 0.5;
   }
@@ -126,7 +133,7 @@ const onLeave = (): void => {
 
 const onKeydown = (event: KeyboardEvent): void => {
   if (props.disabled || props.readOnly) return;
-  const step = props.allowHalf ? 0.5 : 1;
+  const step = halfAllowed.value ? 0.5 : 1;
   if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
     event.preventDefault();
     setValue(current.value + step);
@@ -207,11 +214,6 @@ const onKeydown = (event: KeyboardEvent): void => {
   cursor: pointer;
 }
 
-.u-rate:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .u-rate.is-disabled,
 .u-rate.is-readonly {
   cursor: default;
@@ -271,5 +273,22 @@ const onKeydown = (event: KeyboardEvent): void => {
   margin-inline-start: var(--uilo-space-1);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-13);
+}
+
+@media (pointer: coarse) {
+  .u-rate__star,
+  .u-rate--sm .u-rate__star,
+  .u-rate--lg .u-rate__star {
+    align-items: center;
+    justify-content: center;
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
+
+  .u-rate__fill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 </style>
