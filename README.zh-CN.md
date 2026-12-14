@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.2.0
 - 仓库：[UiloOrg/kit-rate](https://github.com/UiloOrg/kit-rate)
-- 文档：[uilo.dev/zh-CN/components/rate](https://uilo.dev/zh-CN/components/rate)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/rate](https://uiloorg.github.io/kit/zh-CN/components/rate)
 
 ## 安装
 

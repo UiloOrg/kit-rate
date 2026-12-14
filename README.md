@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-rate/blob/main/README.zh
 
 Rate within a fixed scale with half values, read-only and disabled states, keyboard adjustment, and optional value display.
 
-- Category：Form
-- Since：0.2.0
-- Repository：[UiloOrg/kit-rate](https://github.com/UiloOrg/kit-rate)
-- Documentation：[uilo.dev/components/rate](https://uilo.dev/components/rate)
+- Category: Form
+- Since: 0.2.0
+- Repository: [UiloOrg/kit-rate](https://github.com/UiloOrg/kit-rate)
+- Documentation: [uiloorg.github.io/kit/components/rate](https://uiloorg.github.io/kit/components/rate)
 
 ## Install
 
