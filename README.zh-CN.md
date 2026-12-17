@@ -32,7 +32,7 @@ import { URate } from '@uilo/kit-rate';
 
 ## 示例
 
-### 基础用法
+### BasicDemo
 
 ```vue
 <script setup lang="ts">
