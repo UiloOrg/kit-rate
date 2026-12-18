@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
-import URate from '../src/URate.vue';
+import { URate } from '../src';
 
 const mockRect = (element: HTMLElement): void => {
   element.getBoundingClientRect = () =>
@@ -73,5 +73,39 @@ describe('URate', () => {
     const fills = wrapper.findAll<HTMLElement>('.u-rate__fill');
     expect(fills[0].attributes('style')).toContain('width: 100%');
     expect(fills[3].attributes('style')).toContain('width: 50%');
+  });
+
+  it('悬停预览分值并在移出后恢复', async () => {
+    const wrapper = mount(URate, { props: { defaultValue: 2 } });
+    const fills = wrapper.findAll<HTMLElement>('.u-rate__fill');
+    await wrapper.findAll('.u-rate__star')[4].trigger('mouseenter');
+    expect(fills[3].attributes('style')).toContain('width: 100%');
+    expect(wrapper.attributes('aria-valuenow')).toBe('2');
+
+    await wrapper.trigger('mouseleave');
+    expect(fills[3].attributes('style')).toContain('width: 0%');
+    expect(fills[1].attributes('style')).toContain('width: 100%');
+  });
+
+  it('禁用或只读时不响应悬停', async () => {
+    for (const props of [{ disabled: true }, { readOnly: true }]) {
+      const wrapper = mount(URate, { props: { defaultValue: 2, ...props } });
+      const fills = wrapper.findAll<HTMLElement>('.u-rate__fill');
+      await wrapper.findAll('.u-rate__star')[4].trigger('mouseenter');
+      await wrapper.trigger('mouseleave');
+      expect(fills[3].attributes('style')).toContain('width: 0%');
+      expect(fills[1].attributes('style')).toContain('width: 100%');
+    }
+  });
+
+  it('左方向键与下方向键降低分值并钳制到 0', async () => {
+    const wrapper = mount(URate, { props: { defaultValue: 2 } });
+    await wrapper.trigger('keydown', { key: 'ArrowLeft' });
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([1]);
+    await wrapper.trigger('keydown', { key: 'ArrowDown' });
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([0]);
+    await wrapper.trigger('keydown', { key: 'ArrowDown' });
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([0]);
+    expect(wrapper.attributes('aria-valuenow')).toBe('0');
   });
 });
