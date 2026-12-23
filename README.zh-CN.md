@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-rate/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 在固定分值范围内打分，支持半星、只读、禁用、键盘调整与当前分值展示。
 
 - 分类：表单

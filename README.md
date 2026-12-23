@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-rate/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Rate within a fixed scale with half values, read-only and disabled states, keyboard adjustment, and optional value display.
 
 - Category: Form
