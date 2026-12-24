@@ -12,7 +12,6 @@
 在固定分值范围内打分，支持半星、只读、禁用、键盘调整与当前分值展示。
 
 - 分类：表单
-- 起始版本：0.2.0
 - 仓库：[UiloOrg/kit-rate](https://github.com/UiloOrg/kit-rate)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/rate](https://uiloorg.github.io/kit/zh-CN/components/rate)
 
