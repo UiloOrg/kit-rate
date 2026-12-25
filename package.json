@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-rate",
   "version": "1.0.0",
-  "description": "Uilo 评分组件",
+  "description": "Rating component for Uilo",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
