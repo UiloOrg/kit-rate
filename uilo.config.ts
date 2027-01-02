@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/rate',
       category: { 'zh-CN': '表单', 'en-US': 'Form' },
+      since: '1.0.1',
       examplesOrder: ['BasicDemo', 'FeaturesDemo'],
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
